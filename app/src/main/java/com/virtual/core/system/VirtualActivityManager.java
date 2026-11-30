@@ -196,7 +196,6 @@ public class VirtualActivityManager {
                             vInfo.foreground = info.foreground;
                             vInfo.activeSince = info.activeSince;
                             vInfo.clientCount = info.clientCount;
-                            vInfo.app = info.app;
                             result.add(vInfo);
                         }
                     }
