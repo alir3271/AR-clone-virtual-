@@ -113,7 +113,8 @@ public class CloneSelectActivity extends AppCompatActivity {
                 }
 
                 VirtualLog.d(TAG, "Calling core.createVirtualApp...");
-                VirtualApp virtualApp = core.createVirtualApp(packageName, appName);
+                final String finalAppName = appName;
+                VirtualApp virtualApp = core.createVirtualApp(packageName, finalAppName);
 
                 VirtualLog.d(TAG, "Virtual app created: " + (virtualApp != null));
 
@@ -123,7 +124,7 @@ public class CloneSelectActivity extends AppCompatActivity {
                     }
                     if (virtualApp != null) {
                         VirtualLog.d(TAG, "Clone success, showing toast");
-                        Toast.makeText(this, getString(R.string.toast_clone_success) + ": " + appName, Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.toast_clone_success) + ": " + finalAppName, Toast.LENGTH_SHORT).show();
                         finish();
                     } else {
                         VirtualLog.d(TAG, "Clone failed, showing toast");
